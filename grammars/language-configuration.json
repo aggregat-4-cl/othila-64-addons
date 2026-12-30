@@ -1,0 +1,44 @@
+{
+  "comments": {
+    "lineComment": "//",
+    "blockComment": ["/*", "*/"]
+  },
+  "brackets": [
+    ["{", "}"],
+    ["[", "]"],
+    ["(", ")"],
+    ["<", ">"]
+  ],
+  "autoClosingPairs": [
+    { "open": "{", "close": "}" },
+    { "open": "[", "close": "]" },
+    { "open": "(", "close": ")" },
+    { "open": "<", "close": ">" },
+    { "open": "\"", "close": "\"", "notIn": ["string", "comment"] },
+    { "open": "/*", "close": " */", "notIn": ["string"] }
+  ],
+  "surroundingPairs": [
+    ["{", "}"],
+    ["[", "]"],
+    ["(", ")"],
+    ["<", ">"],
+    ["\"", "\""]
+  ],
+  "wordPattern": "(-?\\d*[.]\\d+)|(-?\\d+)|([A-Za-z_][A-Za-z0-9_]*(?:::[A-Za-z_][A-Za-z0-9_]*)*)",
+  "indentationRules": {
+    "increaseIndentPattern": "^\\s*(?:#!?\\[[^\\]]*\\]\\s*)?(?:fn|if|else|for|when|loop|match)\\b[^{}]*\\{\\s*$|^\\s*\\[[^\\]]*\\]\\s*(?:──►|─►)?\\s*$",
+    "decreaseIndentPattern": "^\\s*(?:\\}|\\]|\\))"
+  },
+  "folding": {
+    "markers": {
+      "start": "^\\s*(?://\\s*region|#region|;\\s*region|/\\*\\s*region)\\b",
+      "end": "^\\s*(?://\\s*endregion|#endregion|;\\s*endregion|\\*\\s*endregion)\\b"
+    }
+  },
+  "onEnterRules": [
+    {
+      "beforeText": "^\\s*(?:#!?\\[[^\\]]*\\]\\s*)?(?:fn|if|else|for|when)\\b[^{}]*\\{\\s*$",
+      "action": { "indent": "indent" }
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NotepadPlus>
+    <AutoComplete>
+        <Environment ignoreCase="no" startFunc="(" stopFunc=")" paramSeparator="," terminal=";" additionalWordChar=".:" />
+        <KeyWord name="fn" func="yes">
+            <Overload retVal="void" descr="Declara una función Othila 64">
+                <Param name="nombre"/>
+                <Param name="parametros..."/>
+            </Overload>
+        </KeyWord>
+        <KeyWord name="main" func="yes">
+            <Overload retVal="void" descr="Punto de entrada del clúster declarado">
+                <Param name="sin parametros"/>
+            </Overload>
+        </KeyWord>
+        <KeyWord name="static" func="yes">
+            <Overload retVal="Tensor" descr="Tensor estático en SRAM (forma física 64x64)">
+                <Param name="nombre: Tensor&lt;dtype, 64, 64&gt;"/>
+                <Param name="= fill(valor) | [valores...] | [valor; n]"/>
+            </Overload>
+        </KeyWord>
+        <KeyWord name="const" func="yes">
+            <Overload retVal="entero" descr="Constante plegada en tiempo de compilación">
+                <Param name="NOMBRE: tipo = expresion"/>
+            </Overload>
+        </KeyWord>
+        <KeyWord name="use" func="yes">
+            <Overload retVal="void" descr="Importa plantillas estáticas sin overhead">
+                <Param name="prelude::neural_blocks"/>
+                <Param name="prelude::geo_quantum"/>
+                <Param name="prelude::*"/>
+            </Overload>
+        </KeyWord>
+        <KeyWord name="geo::pyth_norm" func="yes">
+            <Overload retVal="Tensor&lt;fp8&gt;" descr="Norma pitagórica 64x64 (128 ciclos, geo.pyth.norm)">
+                <Param name="tensor"/>
+            </Overload>
+        </KeyWord>
+        <KeyWord name="geo::pyth_dist" func="yes">
+            <Overload retVal="Tensor&lt;fp8&gt;" descr="Distancia pitagórica (128 ciclos, geo.pyth.dist)">
+                <Param name="a"/>
+                <Param name="b"/>
+            </Overload>
+        </KeyWord>
+        <KeyWord name="geo::pyth_hyp" func="yes">
+            <Overload retVal="Tensor&lt;fp8&gt;" descr="Hipotenusa geométrica (128 ciclos, geo.pyth.hyp)">
+                <Param name="a"/>
+                <Param name="b"/>
+            </Overload>
+        </KeyWord>
+        <KeyWord name="geo::vec_cross" func="yes">
+            <Overload retVal="Tensor&lt;fp8&gt;" descr="Producto vectorial 3D (128 ciclos, geo.vec.cross)">
+                <Param name="a"/>
+                <Param name="b"/>
+            </Overload>
+        </KeyWord>
+        <KeyWord name="geo::quad" func="yes">
+            <Overload retVal="Acc" descr="Forma cuadrática v^T M v en ACCn (512 ciclos, geo.quad)">
+                <Param name="v: Tensor&lt;i4&gt;"/>
+                <Param name="m: Tensor&lt;i4&gt;"/>
+            </Overload>
+        </KeyWord>
+        <KeyWord name="math::fft" func="yes">
+            <Overload retVal="Tensor&lt;cfp16&gt;" descr="FFT2D 64x64 compleja (4096 ciclos, math.fft.cfp16)">
+                <Param name="tensor"/>
+            </Overload>
+        </KeyWord>
+        <KeyWord name="math::cordic" func="yes">
+            <Overload retVal="Tensor&lt;cfp16&gt;" descr="CORDIC complejo 64x64 (64 ciclos, math.cordic.cfp16)">
+                <Param name="tensor"/>
+                <Param name="theta_mrad"/>
+            </Overload>
+        </KeyWord>
+        <KeyWord name="bio::align" func="yes">
+            <Overload retVal="Tensor&lt;i8&gt;" descr="Alineamiento biológico local 64x64 (2048 ciclos, bio.align.i8)">
+                <Param name="a"/>
+                <Param name="b"/>
+            </Overload>
+        </KeyWord>
+        <KeyWord name="qpu::topo" func="yes">
+            <Overload retVal="void" descr="Abre ventana coherente y reinicia qpu_ns (cfg 0..15)">
+                <Param name="cfg"/>
+            </Overload>
+        </KeyWord>
+        <KeyWord name="qpu::gate" func="yes">
+            <Overload retVal="void" descr="Hadamard (nativa / descompuesta según .qprf)">
+                <Param name="&quot;h&quot;"/>
+                <Param name="q0"/>
+            </Overload>
+            <Overload retVal="void" descr="Rotación X en miliradianes">
+                <Param name="&quot;rx&quot;"/>
+                <Param name="q0"/>
+                <Param name="mrad"/>
+            </Overload>
+            <Overload retVal="void" descr="Rotación Y en miliradianes">
+                <Param name="&quot;ry&quot;"/>
+                <Param name="q0"/>
+                <Param name="mrad"/>
+            </Overload>
+            <Overload retVal="void" descr="Rotación Z en miliradianes">
+                <Param name="&quot;rz&quot;"/>
+                <Param name="q0"/>
+                <Param name="mrad"/>
+            </Overload>
+            <Overload retVal="void" descr="CNOT controlado">
+                <Param name="&quot;cnot&quot;"/>
+                <Param name="q0"/>
+                <Param name="q1"/>
+            </Overload>
+            <Overload retVal="void" descr="CZ controlado">
+                <Param name="&quot;cz&quot;"/>
+                <Param name="q0"/>
+                <Param name="q1"/>
+            </Overload>
+            <Overload retVal="void" descr="Fase controlada en miliradianes">
+                <Param name="&quot;phase&quot;"/>
+                <Param name="q0"/>
+                <Param name="q1"/>
+                <Param name="mrad"/>
+            </Overload>
+        </KeyWord>
+        <KeyWord name="qpu::meas" func="yes">
+            <Overload retVal="Tensor&lt;i4&gt;" descr="Mide los qubits de la máscara; consume READOUT_NS">
+                <Param name="mask"/>
+            </Overload>
+        </KeyWord>
+        <KeyWord name="qpu::sync" func="yes">
+            <Overload retVal="void" descr="Cierra ventana coherente (qpu.sync, 1 ciclo)"/>
+        </KeyWord>
+        <KeyWord name="noc::send" func="yes">
+            <Overload retVal="void" descr="Empaqueta tensor en trama NoC de 128 B; tag en 0x32000; emite W2010 si el tensor supera 128 B">
+                <Param name="dest: C0|C1|C2|C3|C_QPU"/>
+                <Param name="tensor"/>
+                <Param name="tag"/>
+            </Overload>
+        </KeyWord>
+        <KeyWord name="noc::wait" func="yes">
+            <Overload retVal="void" descr="Espera cierre NoC (sync.noc, 16 ciclos)"/>
+        </KeyWord>
+        <KeyWord name="noc::sync" func="yes">
+            <Overload retVal="void" descr="Alias de noc::wait()"/>
+        </KeyWord>
+        <KeyWord name="mmu::seal" func="yes">
+            <Overload retVal="void" descr="Sella o aísla página de 64 KiB; sólo Clúster C3 (E2003 fuera de C3)">
+                <Param name="page"/>
+                <Param name="policy = 1"/>
+            </Overload>
+        </KeyWord>
+        <KeyWord name="mmu::isolate" func="yes">
+            <Overload retVal="void" descr="Alias de mmu::seal(page, 2); sólo Clúster C3">
+                <Param name="page"/>
+            </Overload>
+        </KeyWord>
+        <KeyWord name="clk::gate" func="yes">
+            <Overload retVal="void" descr="Compuerta de reloj de clúster; sólo Clúster C3 (mask 1..15)">
+                <Param name="dest"/>
+                <Param name="mask"/>
+            </Overload>
+        </KeyWord>
+        <KeyWord name="hw::telem_read" func="yes">
+            <Overload retVal="Tensor&lt;i4&gt;" descr="Lee telemetría de 2 KiB en 0x28000 y carga Tensor&lt;i4&gt;">
+                <Param name="sel = live"/>
+            </Overload>
+        </KeyWord>
+        <KeyWord name="hw::bios_mask" func="yes">
+            <Overload retVal="u64" descr="Máscara BIOS_BRICK_MASK por discovery (1 ciclo)">
+            </Overload>
+        </KeyWord>
+        <KeyWord name="dense_i4" func="yes">
+            <Overload retVal="Tensor&lt;i4&gt;" descr="prelude neural_blocks: rms_norm(relu(w @ x)) — 68 ciclos">
+                <Param name="w"/>
+                <Param name="x"/>
+            </Overload>
+        </KeyWord>
+        <KeyWord name="dense_relu_i4" func="yes">
+            <Overload retVal="Tensor&lt;i4&gt;" descr="prelude neural_blocks: relu(w @ x) — 68 ciclos">
+                <Param name="w"/>
+                <Param name="x"/>
+            </Overload>
+        </KeyWord>
+        <KeyWord name="mlp_i4_2layer" func="yes">
+            <Overload retVal="Tensor&lt;i4&gt;" descr="prelude neural_blocks: MLP .i4 de dos capas fusionado — 2 × 68 ciclos">
+                <Param name="w1"/>
+                <Param name="x"/>
+                <Param name="w2"/>
+            </Overload>
+        </KeyWord>
+        <KeyWord name="bloch_rotate" func="yes">
+            <Overload retVal="Tensor&lt;cfp16&gt;" descr="prelude geo_quantum: math.cordic — 64 ciclos">
+                <Param name="state"/>
+                <Param name="theta"/>
+            </Overload>
+        </KeyWord>
+        <KeyWord name="potential_quadratic" func="yes">
+            <Overload retVal="Acc" descr="prelude geo_quantum: geo.quad — 512 ciclos">
+                <Param name="v"/>
+                <Param name="m"/>
+            </Overload>
+        </KeyWord>
+        <KeyWord name="qec_syndrome_decode" func="yes">
+            <Overload retVal="Tensor&lt;cfp16&gt;" descr="prelude geo_quantum: math.fft — 4096 ciclos">
+                <Param name="syndrome"/>
+            </Overload>
+        </KeyWord>
+        <KeyWord name="bloch_norm" func="yes">
+            <Overload retVal="Tensor&lt;fp8&gt;" descr="prelude geo_quantum: geo.pyth.norm — 128 ciclos">
+                <Param name="state"/>
+            </Overload>
+        </KeyWord>
+        <KeyWord name="bloch_distance" func="yes">
+            <Overload retVal="Tensor&lt;fp8&gt;" descr="prelude geo_quantum: geo.pyth.dist — 128 ciclos">
+                <Param name="a"/>
+                <Param name="b"/>
+            </Overload>
+        </KeyWord>
+        <KeyWord name="vector_cross" func="yes">
+            <Overload retVal="Tensor&lt;fp8&gt;" descr="prelude geo_quantum: geo.vec.cross — 128 ciclos">
+                <Param name="a"/>
+                <Param name="b"/>
+            </Overload>
+        </KeyWord>
+        <KeyWord name="relu" func="yes">
+            <Overload retVal="Tensor" descr="Epílogo fusionable sobre a @ b (sys.fused.*.relu)">
+                <Param name="x"/>
+            </Overload>
+        </KeyWord>
+        <KeyWord name="silu" func="yes">
+            <Overload retVal="Tensor" descr="Epílogo fusionable sobre a @ b (sys.fused.*.silu)">
+                <Param name="x"/>
+            </Overload>
+        </KeyWord>
+        <KeyWord name="gelu" func="yes">
+            <Overload retVal="Tensor" descr="Epílogo fusionable sobre a @ b (sys.fused.*.gelu)">
+                <Param name="x"/>
+            </Overload>
+        </KeyWord>
+        <KeyWord name="rms_norm" func="yes">
+            <Overload retVal="Tensor" descr="Normalización RMS fusionable sobre a @ b (sys.fused.*.rms)">
+                <Param name="x"/>
+            </Overload>
+        </KeyWord>
+        <KeyWord name="exceeds" func="yes">
+            <Overload retVal="bool" descr="Uso: when tensor.exceeds(umbral) { ... }">
+                <Param name="umbral"/>
+            </Overload>
+        </KeyWord>
+        <KeyWord name="#![cluster(" func="yes">
+            <Overload retVal="atributo" descr="Clúster de ejecución 0..3 (por defecto 3)">
+                <Param name="0|1|2|3"/>
+            </Overload>
+        </KeyWord>
+        <KeyWord name="#[sram(" func="yes">
+            <Overload retVal="atributo" descr="Región SRAM y alineación de un static">
+                <Param name="RO_WEIGHTS|RO_TOPOLOGY|SCRATCH"/>
+                <Param name="align = 64"/>
+            </Overload>
+        </KeyWord>
+    </AutoComplete>
+</NotepadPlus>

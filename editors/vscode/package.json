@@ -1,0 +1,97 @@
+{
+  "name": "othila64",
+  "displayName": "Othila 64 & Hipatia Toolchain",
+  "description": "Othila 64 (.oth), Othila ISA (.hisa), Othila Image (.himg) and Othila Profile (.qprf) language support with live hipatia-lsp diagnostics, completion, hover and source-map tracing over stdio.",
+  "version": "1.0.0",
+  "publisher": "Aggregat 4 - Chile",
+  "author": "Aggregat 4 - Chile",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Snippets"
+  ],
+  "keywords": [
+    "othila",
+    "othila64",
+    "hipatia",
+    "holle-isa",
+    "qpu",
+    "tensor"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:othila64",
+    "onCommand:othila64.restartLanguageServer"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "othila64",
+        "aliases": [
+          "Othila 64",
+          "Othila-64",
+          "Othila ISA",
+          "Othila Image",
+          "Othila Profile",
+          "Hipatia Toolchain"
+        ],
+        "extensions": [
+          ".oth",
+          ".hisa",
+          ".himg",
+          ".qprf",
+          ".holle",
+          ".qdrv"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "othila64",
+        "scopeName": "source.othila64",
+        "path": "./othila64.tmLanguage.json"
+      }
+    ],
+    "configurationDefaults": {
+      "files.associations": {
+        "*.oth": "othila64",
+        "*.hisa": "othila64",
+        "*.himg": "othila64",
+        "*.qprf": "othila64",
+        "*.holle": "othila64",
+        "*.qdrv": "othila64"
+      }
+    },
+    "commands": [
+      {
+        "command": "othila64.restartLanguageServer",
+        "title": "Othila 64: Restart Hipatia LSP"
+      }
+    ],
+    "configuration": {
+      "title": "Othila 64",
+      "properties": {
+        "othila64.serverPath": {
+          "type": "string",
+          "default": "hipatia-lsp",
+          "description": "Path to the hipatia-lsp executable. Relative names are resolved from PATH after checking <workspace>/bin/."
+        },
+        "othila64.trace.server": {
+          "type": "string",
+          "enum": [
+            "off",
+            "messages",
+            "verbose"
+          ],
+          "default": "off",
+          "description": "Log JSON-RPC traffic with hipatia-lsp to the Othila 64 output channel."
+        }
+      }
+    }
+  }
+}

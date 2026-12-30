@@ -1,0 +1,27 @@
+# Othila 64 & Hipatia Add-ons — declarative Zed extension manifest.
+# Shared TextMate grammar: ../grammars/othila64.tmLanguage.json
+# Language server: hipatia-lsp over stdio.
+
+id = "othila64"
+name = "Othila 64"
+version = "1.0.0"
+schema_version = 1
+authors = ["Aggregat 4 - Chile"]
+description = "Othila 64 (.oth), Othila ISA (.hisa), Othila Image (.himg) and Othila Profile (.qprf) support with hipatia-lsp integration."
+repository = "https://github.com/<org>/othila-64"
+license = "MIT"
+
+[languages.othila64]
+name = "Othila 64"
+path_suffixes = ["oth", "hisa", "himg", "qprf", "holle", "qdrv"]
+line_comments = ["// ", "; "]
+block_comment = { start = "/*", end = "*/" }
+
+[language_servers.hipatia-lsp]
+name = "Hipatia LSP"
+language = "Othila 64"
+command = "hipatia-lsp"
+transport = "stdio"
+
+[language_servers.hipatia-lsp.diagnostics]
+warnings = true

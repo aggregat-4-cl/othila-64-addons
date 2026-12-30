@@ -1,0 +1,15 @@
+[package]
+name = "othila-build"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.70"
+authors = ["Aggregat 4 - Chile"]
+license = "MIT"
+description = "Build-script helper that compiles Othila 64 .oth sources into .himg images with Hipatia and embeds them in Rust crates, including #![no_std] targets."
+repository = "https://github.com/<org>/othila-64"
+keywords = ["othila", "hipatia", "build-dependencies", "no-std", "compiler"]
+categories = ["build-dependencies", "development-tools::build-utils"]
+
+[lib]
+name = "othila_build"
+path = "src/lib.rs"

@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Othila 64 &amp; Hipatia Add-ons — Aggregat 4 - Chile</title>
+  <meta name="description" content="Editor, notebook, grammar, C ABI and Rust build integrations for the Othila 64 &amp; Hipatia Suite. Developed by Aggregat 4 - Chile.">
+  <meta name="theme-color" content="#0a0e17">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Othila 64 Add-ons home">
+        <span class="brand-mark" aria-hidden="true">O64</span>
+        <span>Othila 64 &amp; Hipatia Add-ons</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#addons">Add-ons</a>
+        <a href="#install">Install</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#community">Community</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Othila 64 &amp; Hipatia Add-ons</p>
+          <h1>Othila 64 &amp; Hipatia <span class="accent">Add-ons</span></h1>
+          <p class="hero-lead">
+            A compact, auditable integration layer for the Othila 64 &amp; Hipatia Suite:
+            editor grammars, IPython cell magics, a ready-to-run Colab and Kaggle notebook,
+            a C ABI header, and a Rust build helper. Every file is self-contained and
+            designed for deterministic toolchains.
+          </p>
+          <p class="signature">Developed by Aggregat 4 - Chile</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#addons">Browse add-ons</a>
+            <a class="button button-ghost" href="#install">Copy one-step installs</a>
+          </div>
+          <ul class="hero-metrics" aria-label="Package highlights">
+            <li>7 environment targets</li>
+            <li>Shared TextMate grammar</li>
+            <li>stdio LSP</li>
+            <li>MIT license</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <img class="hero-banner" src="banner_othila64.png" width="1672" height="941" alt="Othila 64 — 64-Bit Hybrid ISA">
+          <div class="banner-caption">
+            <span>OFFICIAL BANNER · OTHILA 64</span>
+            <span>CPU + TENSOR + QPU</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="addons" aria-labelledby="addons-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Add-on catalog</p>
+          <h2 id="addons-title">Downloadable components</h2>
+          <p>
+            Each card links directly to the packaged source files with repository-relative
+            paths. Combine the grammar with your editor of choice, load the notebook magic
+            in Colab or Kaggle, or embed compiled <code>.himg</code> images in Rust and C/C++.
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <div class="card-top">
+              <span class="tag">Editor</span>
+              <span class="file-kind">.xml</span>
+            </div>
+            <h3>Notepad++ UDL &amp; autocomplete</h3>
+            <p>Differentiated highlighting for <code>.oth</code>, <code>.hisa</code>, <code>.himg</code> and <code>.qprf</code> files, plus parameter suggestions for functions, primitives, profiles and registers.</p>
+            <ul class="feature-list">
+              <li>Control words, <code>Tensor</code>, scalar types and dtypes</li>
+              <li><code>geo::</code>, <code>qpu::</code>, <code>math::</code>, <code>bio::</code>, <code>noc::</code>, <code>mmu::</code>, <code>hw::</code></li>
+              <li><code>R0..R15</code>, <code>T0..T7</code>, <code>ACC0..ACC3</code> and <code>;@oth</code> source maps</li>
+            </ul>
+            <div class="download-links">
+              <a class="download" href="../editors/notepadpp/othila64_udl.xml" download>othila64_udl.xml</a>
+              <a class="download" href="../editors/notepadpp/othila64_autocomplete.xml" download>othila64_autocomplete.xml</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="tag gold">Notebook</span>
+              <span class="file-kind">.py / .ipynb</span>
+            </div>
+            <h3>Colab &amp; Kaggle integration</h3>
+            <p>A single-file IPython extension for <code>%%othila</code> and <code>%%hisa</code> cells, with clean HTML rendering for diagnostics, cycle metrics, QPU coherence budgets, generated assembly and execution traces.</p>
+            <ul class="feature-list">
+              <li>Locates <code>hipatia-64</code> and <code>hipatia-asm</code> in <code>PATH</code> or <code>./bin/</code></li>
+              <li>Options for <code>--profile</code>, <code>--trace</code>, <code>--check</code> and <code>--opt-level</code></li>
+              <li>Three-demo quickstart notebook ready to open</li>
+            </ul>
+            <div class="download-links">
+              <a class="download" href="../notebooks/Othila64_Colab_Kaggle_Quickstart.ipynb" download>Othila64_Colab_Kaggle_Quickstart.ipynb</a>
+              <a class="download" href="../notebooks/othila_magic.py" download>othila_magic.py</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="tag">Editor</span>
+              <span class="file-kind">.js / .json</span>
+            </div>
+            <h3>VS Code extension</h3>
+            <p>Dependency-light extension that launches <code>hipatia-lsp</code> over stdio and bridges diagnostics, completion and hover into VS Code for all Othila file types.</p>
+            <ul class="feature-list">
+              <li>Shared TextMate grammar and language configuration</li>
+              <li><code>othila64.serverPath</code> and <code>othila64.trace.server</code> settings</li>
+              <li>Publisher: <strong>Aggregat 4 - Chile</strong></li>
+            </ul>
+            <div class="download-links">
+              <a class="download" href="../editors/vscode/package.json" download>package.json</a>
+              <a class="download" href="../editors/vscode/extension.js" download>extension.js</a>
+              <a class="download" href="../editors/vscode/othila64.tmLanguage.json" download>othila64.tmLanguage.json</a>
+              <a class="download" href="../editors/vscode/language-configuration.json" download>language-configuration.json</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="tag">Editor</span>
+              <span class="file-kind">.lua</span>
+            </div>
+            <h3>Neovim single-file plugin</h3>
+            <p>One dependency-free Lua file providing filetype detection, syntax highlighting and automatic <code>hipatia-lsp</code> startup. Works as a regular plugin file or through <code>setup()</code>.</p>
+            <ul class="feature-list">
+              <li>Autocommands for <code>*.oth</code>, <code>*.hisa</code>, <code>*.himg</code> and <code>*.qprf</code></li>
+              <li>Discovers local <code>bin/hipatia-lsp</code> or uses <code>PATH</code></li>
+              <li>Accepts <code>cmd</code>, <code>root_markers</code> and <code>auto_start</code> options</li>
+            </ul>
+            <div class="download-links">
+              <a class="download" href="../editors/neovim/othila64.lua" download>othila64.lua</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="tag">Editor</span>
+              <span class="file-kind">.toml</span>
+            </div>
+            <h3>Zed extension manifest</h3>
+            <p>Declarative manifest for the Othila 64 language, its stdio language server and the shared TextMate grammar, authored by Aggregat 4 - Chile.</p>
+            <ul class="feature-list">
+              <li>Registers <code>othila64</code> language suffixes</li>
+              <li>Declares <code>hipatia-lsp</code> over stdio</li>
+              <li>Compatible with Zed dev-extension installation</li>
+            </ul>
+            <div class="download-links">
+              <a class="download" href="../editors/zed/extension.toml" download>extension.toml</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="tag">Grammar</span>
+              <span class="file-kind">.json</span>
+            </div>
+            <h3>Shared TextMate language pack</h3>
+            <p>Unified syntax grammar and editor behavior shared by VS Code, Zed, Neovim and any TextMate-compatible editor. Covers Othila 64, Hölle-ISA, images and profiles.</p>
+            <ul class="feature-list">
+              <li>Comments, strings, attributes, profile keys and values</li>
+              <li>Primitives, mnemonics, registers, dtypes, labels and Circuit-Flow</li>
+              <li>Bracket pairs, indentation and folding rules</li>
+            </ul>
+            <div class="download-links">
+              <a class="download" href="../grammars/othila64.tmLanguage.json" download>othila64.tmLanguage.json</a>
+              <a class="download" href="../grammars/language-configuration.json" download>language-configuration.json</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="tag gold">FFI / Build</span>
+              <span class="file-kind">.h / .rs</span>
+            </div>
+            <h3>C ABI &amp; Rust build helper</h3>
+            <p>Exact 80-byte <code>.himg</code> header structures, the fixed 2 MiB SRAM map and C-ABI prototypes, plus the <code>othila-build</code> crate for compiling kernels from <code>build.rs</code>.</p>
+            <ul class="feature-list">
+              <li><code>othila_load_img</code>, <code>othila_step</code>, <code>othila_read_tensor</code></li>
+              <li>Embedded <code>&amp;'static [u8]</code> modules for <code>#![no_std]</code> targets</li>
+              <li>Compiler, profile and binary discovery with Cargo rerun directives</li>
+            </ul>
+            <div class="download-links">
+              <a class="download" href="../compilers-ffi/c-abi/othila_runtime.h" download>othila_runtime.h</a>
+              <a class="download" href="../compilers-ffi/rust-macro/Cargo.toml" download>Cargo.toml</a>
+              <a class="download" href="../compilers-ffi/rust-macro/src/lib.rs" download>src/lib.rs</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="tag">License</span>
+              <span class="file-kind">MIT</span>
+            </div>
+            <h3>Project license</h3>
+            <p>The package is released under the MIT License. Derivatives should preserve the copyright notice and credit <strong>Aggregat 4 - Chile</strong>.</p>
+            <div class="download-links">
+              <a class="download" href="../LICENSE" download>LICENSE</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="install" aria-labelledby="install-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">One-step setup</p>
+          <h2 id="install-title">Copyable installs by environment</h2>
+          <p>
+            Each block is a self-contained starting point. The package expects
+            <code>hipatia-64</code>, <code>hipatia-asm</code> and <code>hipatia-lsp</code> to be
+            available on <code>PATH</code> or in a local <code>./bin/</code> directory.
+          </p>
+        </div>
+
+        <div class="install-grid">
+          <article class="install-card">
+            <div class="install-head">
+              <div>
+                <h3>Notepad++</h3>
+                <p>Install the UDL and autocomplete files into the Notepad++ user profile, then restart the editor.</p>
+              </div>
+              <span class="step-badge">01</span>
+            </div>
+            <div class="install-body">
+              <div class="code-block">
+                <div class="code-bar">
+                  <span class="code-label">PowerShell</span>
+                  <button class="copy-button" type="button" data-copy-target="snippet-notepadpp" aria-label="Copy Notepad++ install snippet"><span class="copy-text">Copy</span></button>
+                </div>
+                <pre id="snippet-notepadpp"><code>$dest = "$env:APPDATA\Notepad++"
+New-Item -ItemType Directory -Force "$dest\userDefineLangs", "$dest\autoCompletion" | Out-Null
+Copy-Item ./othila-64-addons/editors/notepadpp/othila64_udl.xml "$dest\userDefineLangs\othila64_udl.xml"
+Copy-Item ./othila-64-addons/editors/notepadpp/othila64_autocomplete.xml "$dest\autoCompletion\othila64.xml"</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <article class="install-card">
+            <div class="install-head">
+              <div>
+                <h3>Colab &amp; Kaggle</h3>
+                <p>Keep <code>othila_magic.py</code> beside the notebook and the Hipatia binaries in <code>./bin/</code> or <code>PATH</code>, then run this cell.</p>
+              </div>
+              <span class="step-badge">02</span>
+            </div>
+            <div class="install-body">
+              <div class="code-block">
+                <div class="code-bar">
+                  <span class="code-label">Notebook cell</span>
+                  <button class="copy-button" type="button" data-copy-target="snippet-notebook" aria-label="Copy notebook setup snippet"><span class="copy-text">Copy</span></button>
+                </div>
+                <pre id="snippet-notebook"><code>%load_ext othila_magic</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <article class="install-card">
+            <div class="install-head">
+              <div>
+                <h3>VS Code</h3>
+                <p>Copy the extension folder into the user extensions directory and reload VS Code.</p>
+              </div>
+              <span class="step-badge">03</span>
+            </div>
+            <div class="install-body">
+              <div class="code-block">
+                <div class="code-bar">
+                  <span class="code-label">Shell</span>
+                  <button class="copy-button" type="button" data-copy-target="snippet-vscode" aria-label="Copy VS Code install snippet"><span class="copy-text">Copy</span></button>
+                </div>
+                <pre id="snippet-vscode"><code>mkdir -p ~/.vscode/extensions/othila64-1.0.0
+cp -r othila-64-addons/editors/vscode/. ~/.vscode/extensions/othila64-1.0.0/</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <article class="install-card">
+            <div class="install-head">
+              <div>
+                <h3>Neovim</h3>
+                <p>Install the single-file plugin. Neovim loads it automatically and starts the language server for Othila buffers.</p>
+              </div>
+              <span class="step-badge">04</span>
+            </div>
+            <div class="install-body">
+              <div class="code-block">
+                <div class="code-bar">
+                  <span class="code-label">Shell</span>
+                  <button class="copy-button" type="button" data-copy-target="snippet-neovim" aria-label="Copy Neovim install snippet"><span class="copy-text">Copy</span></button>
+                </div>
+                <pre id="snippet-neovim"><code>mkdir -p ~/.config/nvim/plugin
+cp othila-64-addons/editors/neovim/othila64.lua ~/.config/nvim/plugin/othila64.lua</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <article class="install-card">
+            <div class="install-head">
+              <div>
+                <h3>Zed</h3>
+                <p>Open the command palette and install the local extension folder as a dev extension.</p>
+              </div>
+              <span class="step-badge">05</span>
+            </div>
+            <div class="install-body">
+              <div class="code-block">
+                <div class="code-bar">
+                  <span class="code-label">Zed command palette</span>
+                  <button class="copy-button" type="button" data-copy-target="snippet-zed" aria-label="Copy Zed install instructions"><span class="copy-text">Copy</span></button>
+                </div>
+                <pre id="snippet-zed"><code>zed: install dev extension
+othila-64-addons/editors/zed</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <article class="install-card">
+            <div class="install-head">
+              <div>
+                <h3>Rust build helper</h3>
+                <p>Add <code>othila-build</code> as a build dependency, compile <code>.oth</code> sources from <code>build.rs</code> and embed the resulting <code>.himg</code>.</p>
+              </div>
+              <span class="step-badge">06</span>
+            </div>
+            <div class="install-body">
+              <div class="code-block">
+                <div class="code-bar">
+                  <span class="code-label">Cargo.toml</span>
+                  <button class="copy-button" type="button" data-copy-target="snippet-rust" aria-label="Copy Rust build dependency snippet"><span class="copy-text">Copy</span></button>
+                </div>
+                <pre id="snippet-rust"><code>[build-dependencies]
+othila-build = { path = "othila-64-addons/compilers-ffi/rust-macro" }</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <article class="install-card wide">
+            <div class="install-head">
+              <div>
+                <h3>C &amp; C++ runtime header</h3>
+                <p>Compile against the ABI header when linking a compatible Othila host runtime library. The header declares the <code>.himg</code> layout, the 2 MiB SRAM map and the image, step and tensor entry points.</p>
+              </div>
+              <span class="step-badge">07</span>
+            </div>
+            <div class="install-body">
+              <div class="code-block">
+                <div class="code-bar">
+                  <span class="code-label">Shell</span>
+                  <button class="copy-button" type="button" data-copy-target="snippet-c" aria-label="Copy C build snippet"><span class="copy-text">Copy</span></button>
+                </div>
+                <pre id="snippet-c"><code>cc -std=c11 -I othila-64-addons/compilers-ffi/c-abi app.c -lothila_runtime -o app</code></pre>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="workflow" aria-labelledby="workflow-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Toolchain flow</p>
+          <h2 id="workflow-title">From source to verified artifact</h2>
+          <p>Every add-on targets the same deterministic pipeline and the same source-of-truth formats.</p>
+        </div>
+        <div class="pipeline" aria-label="Othila 64 compilation workflow">
+          <div class="pipeline-step">
+            <span>01 · Check</span>
+            <strong>Structured diagnostics</strong>
+            <small><code>hipatia-64 check</code> parses Othila 64 and reports errors, warnings, source ranges and help text as JSON.</small>
+          </div>
+          <div class="pipeline-step">
+            <span>02 · Compile</span>
+            <strong>Code and image</strong>
+            <small><code>hipatia-64 compile</code> emits readable <code>.hisa</code> with <code>;@oth</code> mappings and the deterministic <code>.himg</code> image.</small>
+          </div>
+          <div class="pipeline-step">
+            <span>03 · Run</span>
+            <strong>Cycle and QPU metrics</strong>
+            <small><code>hipatia-64 run --trace</code> executes the kernel and reports cycles, NoC frames, traps and coherence budget usage.</small>
+          </div>
+          <div class="pipeline-step">
+            <span>04 · Embed</span>
+            <strong>Rust and C/C++</strong>
+            <small><code>othila-build</code> embeds <code>.himg</code> in Rust targets; the C ABI header defines the runtime contract for host loaders.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="community" aria-labelledby="community-title">
+      <div class="container">
+        <div class="community-panel">
+          <div>
+            <p class="eyebrow">Global community</p>
+            <h2 id="community-title">Open engineering, reproducible results</h2>
+            <p>
+              Othila 64 is published for study, independent verification and collaborative
+              tooling. Share kernels, editor rules, hardware profiles and integration results
+              so the ecosystem stays auditable across platforms.
+            </p>
+            <div class="code-block community-repo">
+              <div class="code-bar">
+                <span class="code-label">Repository</span>
+                <button class="copy-button" type="button" data-copy-target="snippet-repo" aria-label="Copy repository URL"><span class="copy-text">Copy</span></button>
+              </div>
+              <pre id="snippet-repo"><code>https://github.com/&lt;org&gt;/othila-64</code></pre>
+            </div>
+          </div>
+          <div class="community-items">
+            <div class="community-item">
+              <h3>Discussions and kernel showcases</h3>
+              <p>Exchange Othila 64 programs, notebook results, editor workflows and QPU profile experiments with contributors across the ecosystem.</p>
+            </div>
+            <div class="community-item">
+              <h3>Issues and independent verification</h3>
+              <p>Report compiler, assembler, language-server, ABI-header or documentation defects with a minimal reproducer and observed toolchain output.</p>
+            </div>
+            <div class="community-item">
+              <h3>Derivatives and attribution</h3>
+              <p>Contributions and derivative packages are welcome under the MIT License. Preserve the copyright notice and credit <strong>Aggregat 4 - Chile</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Othila 64 &amp; Hipatia Add-ons — <strong>Developed by Aggregat 4 - Chile</strong> · MIT License</p>
+      <div class="footer-links">
+        <a href="#addons">Add-ons</a>
+        <a href="#install">Install</a>
+        <a href="#community">Community</a>
+        <a href="../LICENSE">License</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var buttons = document.querySelectorAll(".copy-button");
+
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text);
+        }
+        return new Promise(function (resolve, reject) {
+          var area = document.createElement("textarea");
+          area.value = text;
+          area.setAttribute("readonly", "");
+          area.style.position = "fixed";
+          area.style.opacity = "0";
+          document.body.appendChild(area);
+          area.select();
+          var ok = false;
+          try {
+            ok = document.execCommand("copy");
+          } catch (_error) {
+            ok = false;
+          }
+          document.body.removeChild(area);
+          if (ok) {
+            resolve();
+          } else {
+            reject(new Error("copy failed"));
+          }
+        });
+      }
+
+      Array.prototype.forEach.call(buttons, function (button) {
+        button.addEventListener("click", function () {
+          var target = document.getElementById(button.getAttribute("data-copy-target"));
+          if (!target) {
+            return;
+          }
+          var label = button.querySelector(".copy-text");
+          var original = label ? label.textContent : "Copy";
+          copyText(target.innerText.trim())
+            .then(function () {
+              button.classList.add("copied");
+              if (label) {
+                label.textContent = "Copied";
+              }
+              window.setTimeout(function () {
+                button.classList.remove("copied");
+                if (label) {
+                  label.textContent = original;
+                }
+              }, 1600);
+            })
+            .catch(function () {
+              if (label) {
+                label.textContent = "Select manually";
+              }
+              window.setTimeout(function () {
+                if (label) {
+                  label.textContent = original;
+                }
+              }, 1800);
+            });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
